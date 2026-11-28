@@ -22,13 +22,13 @@ A document QA service that returns answers, source excerpts, document locations,
 - Versioned document publishing keeps the previous release available when embedding or indexing fails.
 - Verified locally with real PostgreSQL/pgvector and Redis, deterministic model substitutes, and 24/24 targeted end-to-end checks.
 
-### [NSC Layer-Order Tilt Scoring Framework](https://github.com/bmmbll1881/nsc-starter)
+### VERP | Shopping Agent Post-Training
 
-A CPU-only, reproducible research implementation studying whether layer order improves Neural Spectral Capacity for architecture ranking.
+A research project on post-training a small language model to search, compare, and select products in multi-constraint shopping tasks.
 
-- Compares a 16-position ridge fit, a historical single-parameter tilt, and a size-depth orthogonalized tilt.
-- Reproduces frozen rankings, external panels, paper comparisons, reversal checks, and LoNAS selection experiments.
-- Uses pinned inputs, provenance hashes, deterministic controls, and standard-library evaluation scripts.
+- Combines action-token supervised fine-tuning with step-level direct preference optimization (DPO).
+- Uses shared-prefix preference pairs and terminal replay to connect tool decisions with task outcomes.
+- On the frozen 200-task clean evaluation, mean reward rose from 0.4796 to 0.5202. Strict successes rose from 127 to 131, a difference that was not statistically significant in the paired test.
 
 ## Additional projects
 
@@ -37,7 +37,7 @@ A CPU-only, reproducible research implementation studying whether layer order im
 | **Lab Management System** | Full-stack laboratory and equipment reservations with a React/Vite interface, FastAPI, SQLAlchemy, MySQL, and service-backed LangChain tools. |
 | **Text ReAct Agent** | A ReAct loop with structured tool dispatch, MCP tool integration, and file operations restricted to an allowlisted workspace. |
 | **Traceable RAG** | A reproducible LangGraph prototype for evidence gating, retrieval retries, extractive answers, citation checks, and failure attribution. |
-| **VERP** | A research workspace for shopping-agent training and evaluation, including a standalone PyTorch example of token-level PPO and DPO objectives. |
+| **NSC Layer-Order Tilt Scoring Framework** | A CPU-only study of layer order in neural architecture ranking, with pinned benchmark inputs, baseline comparisons, and reproducible ranking and selection experiments. |
 
 Project summaries are public. Source access for private repositories is restricted.
 
