@@ -1,6 +1,6 @@
-# Leo | Agent, RAG, and Reliable ML Systems
+# Leo | Agent Engineering, RAG, and Model Post-Training
 
-I build stateful agent applications and evidence-grounded document QA services with Python, FastAPI, LangGraph, PostgreSQL, MySQL, Redis, and MCP. I care about failure recovery, traceability, and reproducible evaluation.
+I build multi-turn agents and document QA systems that trace answers back to source evidence. My work also includes post-training small language models for tool use with supervised fine-tuning and preference optimization. I use fault injection and reproducible evaluations to check how these systems behave when plans fail or evidence is incomplete.
 
 ## Featured work
 
@@ -24,7 +24,8 @@ Answers questions about policies, business reports, and contracts with source ex
 
 Post-trains Qwen3.5-2B for multi-constraint shopping tasks in ShopSimulator v2.1, which contains 23,421 products.
 
-- Combines action-token-only LoRA supervised fine-tuning with step-level DPO. Preference pairs branch at the first differing tool call and are checked by replaying both trajectories to their final outcomes.
+- Trains the SFT-669 baseline with LoRA on teacher trajectories, computing logits and loss only for assistant action tokens to fit 8,192-token contexts. On the frozen 200-task evaluation, SFT-669 achieved 127/200 strict successes and a mean reward of 0.4796.
+- Initializes step-level DPO from SFT-669. Preference pairs branch at the first differing tool call and are checked by replaying both trajectories to their final outcomes.
 - On the frozen 200-task paired evaluation, DPO-v1 raised mean reward from 0.4796 to 0.5202. Strict successes rose from 127 to 131 out of 200 (McNemar p = 0.219).
 - An online GRPO comparison reached 129/200 strict successes and a mean reward of 0.4955. DPO-v1 remained the selected model.
 
