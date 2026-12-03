@@ -6,29 +6,28 @@ I build stateful agent applications and evidence-grounded document QA services w
 
 ### LocalLife | Local Dining Decision Agent
 
-A multi-turn decision assistant that compares local venues by location, budget, party size, reviews, and discount rules.
+A multi-turn assistant that compares nearby venues using budget, party size, reviews, and discount rules.
 
-- LangGraph Supervisor coordinates venue discovery, review evidence, discount estimation, and result validation.
-- HTTP fault injection verifies fallback from invalid planner output and planner errors to a deterministic workflow.
-- MySQL session records and idempotent receipts preserve multi-device conversations and prevent duplicate turns.
-- Verified locally with 111/111 business checks, 30/30 agent decision scenarios, and 20/20 permission and safety cases.
+- The default LangGraph pipeline runs a fixed sequence from venue discovery to result validation. Supervisor and model-planner modes are available for comparison. The planner can only reorder review evidence and discount estimation.
+- Six read-only tools share call and time budgets. MySQL stores conversation turns and idempotency receipts. In fixed-fixture HTTP tests, planner failures used the default Supervisor order, matched baseline business results, and stored the turn once.
+- Recorded local checks passed across business regression (111/111), agent decisions (30/30), and permissions and safety (20/20).
 
 ### Youju | Traceable Document QA
 
-A document QA service that returns answers, source excerpts, document locations, and a retrievable run ID.
+Answers questions about policies, business reports, and contracts with source excerpts, file locations, and a run ID for retrieving the recorded answer and evidence.
 
-- Weighted RRF combines pgvector dense retrieval with Chinese BM25.
-- Post-generation validation checks citations, numbers, units, direction, and answer completeness.
-- Versioned document publishing keeps the previous release available when embedding or indexing fails.
-- Verified locally with real PostgreSQL/pgvector and Redis, deterministic model substitutes, and 24/24 targeted end-to-end checks.
+- Weighted reciprocal rank fusion combines pgvector and Chinese BM25. Parent-child chunking preserves context around matching passages.
+- Checks citations, numerical claims, and answer completeness. Insufficient evidence and incomplete answers return a refusal reason and a run ID. Cache hits also produce their own run records.
+- A failed embedding update leaves the previous document version available. A local fault-injection demo verified an uncached query against that version using real PostgreSQL and Redis with deterministic model substitutes.
 
 ### VERP | Shopping Agent Post-Training
 
-A research project on post-training a small language model to search, compare, and select products in multi-constraint shopping tasks.
+Post-trains Qwen3.5-2B for multi-constraint shopping tasks in ShopSimulator v2.1, which contains 23,421 products.
 
-- Combines action-token supervised fine-tuning with step-level direct preference optimization (DPO).
-- Uses shared-prefix preference pairs and terminal replay to connect tool decisions with task outcomes.
-- On the frozen 200-task clean evaluation, mean reward rose from 0.4796 to 0.5202. Strict successes rose from 127 to 131, a difference that was not statistically significant in the paired test.
+- Combines action-token-only LoRA supervised fine-tuning with step-level DPO. Preference pairs branch at the first differing tool call and are checked by replaying both trajectories to their final outcomes.
+- On the frozen 200-task paired evaluation, DPO-v1 raised mean reward from 0.4796 to 0.5202. Strict successes rose from 127 to 131 out of 200 (McNemar p = 0.219).
+- An online GRPO comparison reached 129/200 strict successes and a mean reward of 0.4955. DPO-v1 remained the selected model.
+
 
 ## Additional projects
 
